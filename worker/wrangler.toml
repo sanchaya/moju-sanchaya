@@ -1,4 +1,4 @@
-# Moju Sanchaya on moju.sanchaya.net: the game pages (this repository's docs/, as Workers static assets) and the
+# Moju Sanchaya on moju.sanchaya.net: the game pages (passed through from this repository's docs/ on GitHub Pages) and the
 # answers service (/api), on Cloudflare's free tier. aata, padaata, ogatu and chinnaata .sanchaya.net redirect here.
 name = "moju"
 main = "src/index.js"
@@ -11,17 +11,13 @@ routes = [
   { pattern = "chinnaata.sanchaya.net", custom_domain = true },
 ]
 
-[assets]
-directory = "../docs"
-binding = "ASSETS"
-run_worker_first = true  # so the other names still redirect to moju.sanchaya.net
-
 [[d1_databases]]
 binding = "DB"
 database_name = "moju"
 database_id = "752590f9-21f1-4968-b4b7-235063f061b4"
 
 [vars]
+PAGES_URL = "https://sanchaya.github.io/moju-sanchaya"
 WORDS_URL = "https://sanchaya.github.io/kannada-line-ocr/wordcheck/words.json"
 TURNSTILE_SITEKEY = "0x4AAAAAAHHhSsmJ71CVbvmT"  # Turnstile widget "Moju Sanchaya", for moju.sanchaya.net
 # secret, set with `wrangler secret put`: TURNSTILE_SECRET (EXPORT_TOKEN only to close the answers export)

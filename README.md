@@ -11,7 +11,7 @@ The games:
 ## What is here
 
 - `docs/`: the pages, one HTML and one script per game, with `moju.js` (points, the day streak, shared helpers) and `moju.css`. The home page plays each game in place. Every page fits one phone screen.
-- `worker/`: the Cloudflare Worker behind moju.sanchaya.net. It serves the pages in `docs/` as static assets and keeps the answers in a D1 database, behind Cloudflare Turnstile. See `worker/README.md`.
+- `worker/`: the Cloudflare Worker behind moju.sanchaya.net. It passes the pages through from this repository's GitHub Pages and keeps the answers in a D1 database, behind Cloudflare Turnstile. See `worker/README.md`.
 
 ## Where the answers go
 

@@ -48,12 +48,19 @@ async function human(env, token, ip) {
   return (await r.json()).success === true;
 }
 
+async function page(url, env) {  // a game page, passed through from GitHub Pages
+  const r = await fetch(env.PAGES_URL + url.pathname + url.search, { cf: { cacheTtl: 300, cacheEverything: true } });
+  const out = new Response(r.body, r), loc = r.headers.get('Location');
+  if (loc?.startsWith(env.PAGES_URL)) out.headers.set('Location', loc.slice(env.PAGES_URL.length) || '/');
+  return out;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.hostname !== MAIN && url.hostname.endsWith('.sanchaya.net'))
       return Response.redirect('https://' + MAIN + url.pathname + url.search, 301);
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);  // the game pages, from docs/
+    if (!url.pathname.startsWith('/api/')) return page(url, env);
     if (url.pathname === '/api/config') return json({ turnstile: env.TURNSTILE_SITEKEY || '' });
     if (url.pathname === '/api/round' && request.method === 'POST') {
       const b = await request.json().catch(() => null), items = clean(b);

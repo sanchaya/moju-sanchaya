@@ -5,8 +5,8 @@ const rows = [];
 const DB = { prepare: sql => ({ bind: (...a) => ({
   run: async () => rows.push({ id: rows.length + 1, game: a[0], player: a[1], at: a[2], ok: a[3], items: a[4] }),
   all: async () => ({ results: rows.filter(r => r.game === a[0] && r.id > a[1]) }) }) }) };
-globalThis.fetch = async url => ({ json: async () => (String(url).includes('siteverify') ? { success: true } : { real: ['ಮನೆ'], fake: ['ನೆಮ'] }) });
-const env = { DB, WORDS_URL: 'x', EXPORT_TOKEN: 't', ASSETS: { fetch: async r => new Response('page ' + new URL(r.url).pathname) } };
+globalThis.fetch = async url => String(url).startsWith('https://pages') ? new Response('page ' + url, { status: 200 }) : ({ json: async () => (String(url).includes('siteverify') ? { success: true } : { real: ['ಮನೆ'], fake: ['ನೆಮ'] }) });
+const env = { DB, WORDS_URL: 'x', EXPORT_TOKEN: 't', PAGES_URL: 'https://pages/moju' };
 const post = body => worker.fetch(new Request('https://moju.sanchaya.net/api/round', { method: 'POST', body: JSON.stringify(body) }), env);
 const good = { game: 'pada', player: 'abc123', round: { items: [{ w: 'ಮನೆ', real: 'yes' }, { w: 'ನೆಮ', real: 'no' }, { w: 'ಇಬ್ಬರ', real: 'yes', tag: 'pronoun' }] } };
 assert.deepEqual(await (await post(good)).json(), { ok: true });
@@ -27,6 +27,6 @@ assert.match(e.licence, /CC BY-SA 4.0/); assert.equal(e.rounds.length, 2); asser
 const go = u => worker.fetch(new Request(u), env);
 const r = await go('https://aata.sanchaya.net/pada.html?x=1');
 assert.equal(r.status, 301); assert.equal(r.headers.get('Location'), 'https://moju.sanchaya.net/pada.html?x=1');
-assert.equal(await (await go('https://moju.sanchaya.net/pada.html')).text(), 'page /pada.html');
+assert.equal(await (await go('https://moju.sanchaya.net/pada.html')).text(), 'page https://pages/moju/pada.html');
 assert.equal((await go('https://moju.sanchaya.net/api/nope')).status, 404);
 console.log('worker tests ok');
