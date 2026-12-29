@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="img/sanchaya-mark.png">
+<title>ಪದ ಪತ್ತೆ Find the word | ಮೋಜು ಸಂಚಯ Moju Sanchaya, ಆಟ ಸಂಚಯ Aata Sanchaya</title>
+<meta name="description" content="ಪದ ಪತ್ತೆ: ಹಳೆಯ ಕನ್ನಡ ಪುಸ್ತಕಗಳ ಪದಗಳನ್ನು ಗುರುತಿಸುವ ಆಟ. Find the word: a Kannada word game on Moju Sanchaya (Aata Sanchaya) that checks words read from old Kannada books.">
+<link rel="canonical" href="https://moju.sanchaya.net/pada.html">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="moju.css?v=20261229m">
+<script src="moju.js?v=20261229m"></script>
+</head>
+<body>
+<header>
+  <div class="top"><a class="brand" href="./"><img src="img/sanchaya-mark.png" alt="">ಮೋಜು ಸಂಚಯ</a>
+    <div class="score"><div><b data-moju="points">0</b> ಅಂಕ<span class="en"> · points</span></div><div><b data-moju="streak">0</b> ದಿನಗಳ ಸರಣಿ<span class="en"> · days in a row</span></div></div></div>
+  <h1>ಪದ ಪತ್ತೆ <span>Find the word</span></h1>
+  <details class="how"><summary><span lang="kn">ಆಡುವುದು ಹೇಗೆ?</span> · How to play</summary>
+  <p lang="kn">ನಮ್ಮ ಓಸಿಆರ್ ಹಳೆಯ ಪುಸ್ತಕಗಳಿಂದ ಓದಿದ ಪದಗಳು ಇವು. ಇದು ಕನ್ನಡ ಪದವೇ ಎಂದು ಹೇಳಿ, ಪದದ ಬಗೆಯನ್ನು ಆರಿಸಿ.</p>
+  <p>Our OCR read these words from old Kannada books, and no word list has them yet. Say whether each is a Kannada word and, if it is, what kind.
+    Each round has two words we already know the answer to; a round that gets one of them wrong earns no points and isn't counted.</p>
+  </details>
+</header>
+<main>
+  <section class="card" aria-live="polite">
+    <p class="msg" id="wc-step-n"></p>
+    <p id="wc-status">Loading words…</p>
+    <ol class="wc-words" id="wc-words"></ol>
+    <div id="wc-check"></div>
+    <p class="row2"><button type="button" class="quiet" id="wc-back" hidden>ಹಿಂದೆ · Back</button><button type="button" id="wc-step" disabled hidden>ಮುಂದಿನ ಪದ · Next word</button><button type="button" id="wc-next" disabled hidden>ಮುಂದಿನ ಸುತ್ತು · Next round</button></p>
+    <p class="fine"><span id="wc-count">No answers yet.</span> <span id="wc-send-note">Answers are kept in this browser.</span></p>
+  </section>
+</main>
+<footer><details class="info"><summary><span lang="kn">ಮಾಹಿತಿ</span> · About</summary><div>
+  <p>A word counts as real, or as a misreading, once three people agree on it.</p>
+  <p class="licence" lang="kn">ಇಲ್ಲಿ ಸಂಗ್ರಹವಾಗುವ ಪದಗಳು ಮತ್ತು ಪದಗಳ ಬಗೆಗಳನ್ನು, ವಿಕಿಡೇಟಾ ಮತ್ತು ವಿಕ್ಷನರಿಯಂತೆ, ಮುಕ್ತ ಕನ್ನಡ ಕಾರ್ಪಸ್ (ಪದ ಸಂಗ್ರಹ) ಕಟ್ಟಲು CC BY-SA 4.0 ಪರವಾನಗಿಯಲ್ಲಿ ಬಿಡುಗಡೆ ಮಾಡಲಾಗುತ್ತದೆ.</p>
+  <p class="licence">The words and word kinds collected here are released under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> to build an open Kannada corpus, like Wikidata and Wiktionary, in <a href="https://github.com/sanchaya/kannada-line-ocr/tree/main/docs/words">Sanchaya's open word lists</a>. Answers are kept with a random id for this browser; we ask for no name or email.</p></div></details>
+  <p><a href="https://sanchaya.org">ಸಂಚಯ Sanchaya</a> · <a href="./">ಎಲ್ಲ ಆಟಗಳು · All games</a></p></footer>
+<script src="pada.js?v=20261229m"></script>
+</body>
+</html>

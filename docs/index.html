@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="img/sanchaya-mark.png">
+<title>ಮೋಜು ಸಂಚಯ Moju Sanchaya · ಆಟ ಸಂಚಯ Aata Sanchaya: ಕನ್ನಡ ಪದ ಆಟಗಳು, Kannada word games</title>
+<meta name="description" content="ಮೋಜು ಸಂಚಯ (Moju Sanchaya), ಆಟ ಸಂಚಯ (Aata Sanchaya): ಕನ್ನಡ ಪದ ಆಟಗಳು, ಪದಾಟ, ಒಗಟು, ಚಿನ್ನಾಟ. Free Kannada word games and puzzles (Padaata, Ogatu, Chinnaata) that grow open Kannada word lists and Kannada OCR.">
+<link rel="canonical" href="https://moju.sanchaya.net/">
+<meta property="og:title" content="ಮೋಜು ಸಂಚಯ Moju Sanchaya: Kannada word games">
+<meta property="og:description" content="ಕನ್ನಡ ಪದ ಆಟಗಳು: play Kannada word games and help grow open Kannada word lists.">
+<meta property="og:url" content="https://moju.sanchaya.net/">
+<meta property="og:image" content="https://moju.sanchaya.net/img/sanchaya-mark.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="moju.css?v=20261229m">
+<script src="moju.js?v=20261229m"></script>
+</head>
+<body>
+<header>
+  <div class="top"><a class="brand" href="./"><img src="img/sanchaya-mark.png" alt="">ಮೋಜು ಸಂಚಯ</a>
+    <div class="score"><div><b data-moju="points">0</b> ಅಂಕ<span class="en"> · points</span></div><div><b data-moju="streak">0</b> ದಿನಗಳ ಸರಣಿ<span class="en"> · days in a row</span></div></div></div>
+  <h1 class="sr">ಮೋಜು ಸಂಚಯ <span>Moju Sanchaya</span></h1>
+</header>
+<main>
+  <div class="tabbar"><button type="button" class="arrow" data-dir="-1" aria-label="Earlier games" hidden>‹</button>
+  <nav class="tabs" aria-label="ಆಟಗಳು · Games">
+    <a href="?g=pada" data-g="pada">ಪದ ಪತ್ತೆ <span>Find the word</span></a>
+    <a href="?g=bage" data-g="bage">ಪದದ ಬಗೆ <span>Word kinds</span></a>
+    <a href="?g=jodane" data-g="jodane">ಪದ ಜೋಡಣೆ <span>Word scramble</span></a>
+    <a href="?g=ottu" data-g="ottu">ಒತ್ತಕ್ಷರ ಆಟ <span>Ottakshara puzzle</span></a>
+    <a href="?g=sarapali" data-g="sarapali">ಪದ ಸರಪಳಿ <span>Word chain</span></a>
+  </nav>
+  <button type="button" class="arrow" data-dir="1" aria-label="More games" hidden>›</button></div>
+  <div id="play"><section class="card"><p class="msg">Loading the game…</p></section></div>
+</main>
+<script>
+// The home page plays a game straight away: it takes the chosen game's own page (pada.html and so on, kept for search
+// and sharing), puts its intro and board here, then runs its script. One game at a time, so the games' ids never clash.
+(() => {
+  const tabs = [...document.querySelectorAll('.tabs a')], names = tabs.map(a => a.dataset.g);
+  // a visit with no game named opens a random one, so people meet every game
+  const asked = new URLSearchParams(location.search).get('g');
+  const g = names.includes(asked) ? asked : names[Math.floor(Math.random() * names.length)];
+  tabs.forEach(a => a.setAttribute('aria-current', a.dataset.g === g ? 'page' : 'false'));
+  // arrows beside the games row when it is too long for the screen, so no game is missed
+  const nav = document.querySelector('.tabs'), [back, more] = document.querySelectorAll('.tabbar .arrow');
+  const arrows = () => { back.hidden = nav.scrollLeft < 4; more.hidden = nav.scrollLeft + nav.clientWidth > nav.scrollWidth - 4; };
+  [back, more].forEach(b => b.addEventListener('click', () => nav.scrollBy({ left: b.dataset.dir * nav.clientWidth * .7, behavior: 'smooth' })));
+  nav.addEventListener('scroll', arrows, { passive: true }); addEventListener('resize', arrows);
+  const ro = new ResizeObserver(arrows); ro.observe(nav); tabs.forEach(t => ro.observe(t));  // tabs widen once the Kannada font arrives
+  const here = () => tabs.find(a => a.dataset.g === g).scrollIntoView({ block: 'nearest', inline: 'center' });
+  here(); arrows(); document.fonts?.ready.then(here);  // the open game's tab in view, also once the font has widened the row
+  fetch(g + '.html', { cache: 'no-cache' }).then(r => r.text()).then(html => {
+    const d = new DOMParser().parseFromString(html, 'text/html'), play = document.getElementById('play');
+    play.replaceChildren(...d.querySelectorAll('header .how'), ...d.querySelector('main').children);  // the tab names the game
+    const src = [...d.querySelectorAll('script[src]')].map(e => e.getAttribute('src')).find(x => x.startsWith(g + '.js'));
+    const s = document.createElement('script'); s.src = src; document.body.append(s);
+  }).catch(() => { document.querySelector('#play .msg').innerHTML = 'The game could not load. <a href="' + g + '.html">Open it on its own page</a>.'; });
+})();
+</script>
+<footer><details class="info"><summary><span lang="kn">ಮಾಹಿತಿ</span> · About</summary><div>
+  <p lang="kn">ಕನ್ನಡ ಪದಗಳ ಆಟಗಳು. ಆಡುತ್ತಾ ಕನ್ನಡ ಪದಕೋಶ ಮತ್ತು ಕನ್ನಡ ಓಸಿಆರ್ ಬೆಳೆಸಲು ನೆರವಾಗಿ.</p>
+  <p>Kannada word games. Every answer helps grow open Kannada word lists and Sanchaya's Kannada OCR.</p>
+  <p class="aka"><span lang="kn">ಆಟ ಸಂಚಯ · ಪದಾಟ · ಒಗಟು ಸಂಚಯ · ಚಿನ್ನಾಟ</span> · also called Aata Sanchaya, Padaata, Ogatu Sanchaya and Chinnaata.</p>
+  <p class="licence" lang="kn">ಇಲ್ಲಿ ಸಂಗ್ರಹವಾಗುವ ಪದಗಳು ಮತ್ತು ಪದಗಳ ಬಗೆಗಳನ್ನು, ವಿಕಿಡೇಟಾ ಮತ್ತು ವಿಕ್ಷನರಿಯಂತೆ, ಮುಕ್ತ ಕನ್ನಡ ಕಾರ್ಪಸ್ (ಪದ ಸಂಗ್ರಹ) ಕಟ್ಟಲು CC BY-SA 4.0 ಪರವಾನಗಿಯಲ್ಲಿ ಬಿಡುಗಡೆ ಮಾಡಲಾಗುತ್ತದೆ.</p>
+  <p class="licence">The words and word kinds collected here are released under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> to build an open Kannada corpus, like Wikidata and Wiktionary, in <a href="https://github.com/sanchaya/kannada-line-ocr/tree/main/docs/words">Sanchaya's open word lists</a>. Answers are kept with a random id for this browser; we ask for no name or email.</p></div></details>
+  <p><a href="https://sanchaya.org">ಸಂಚಯ Sanchaya</a></p></footer>
+</body>
+</html>
