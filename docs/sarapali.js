@@ -27,6 +27,7 @@
     $('#pick').onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
       const ok = b.textContent === right; n++;
+      if (n === PER_ROUND) Moju.played?.('sarapali');  // counted at the last answer, as many stop there without pressing Next
       if (ok) { got++; run++; Moju.add(1 + (run >= 5 ? 1 : 0)); } else run = 0;
       $('#pick').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === right) x.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
@@ -38,7 +39,7 @@
   }
 
   function done() {
-    Moju.played?.('sarapali');
+    if (n < PER_ROUND) Moju.played?.('sarapali');  // a chain that ran out of links early
     const best = Math.max(Moju.get('sarapali:best', 0), got); Moju.set('sarapali:best', best);
     box.innerHTML = `<p class="q">${got} / ${n}</p><p>You got ${got} of ${n} links. Your best round: ${best}. Five right in a row earns double points.</p>
       <div class="row2"><button type="button" id="again">ಮತ್ತೆ ಆಡಿ · Play again</button></div>`;

@@ -31,7 +31,8 @@
   }
 
   function finish(ok, say) {
-    n++; if (ok) { got++; Moju.add(hinted ? 1 : 2); }
+    n++; if (n === PER_ROUND) Moju.played?.('jodane');  // counted at the last answer, as many stop there without pressing Next
+    if (ok) { got++; Moju.add(hinted ? 1 : 2); }
     box.querySelectorAll('button').forEach(b => b.disabled = true);
     picked.forEach(b => b.classList.add(ok ? 'right' : 'wrong'));
     $('#say').innerHTML = say;
@@ -40,7 +41,6 @@
   }
 
   function done() {
-    Moju.played?.('jodane');
     const best = Math.max(Moju.get('jodane:best', 0), got); Moju.set('jodane:best', best);
     box.innerHTML = `<p class="q">${got} / ${PER_ROUND}</p><p>You made ${got} of ${PER_ROUND} words. Your best round: ${best}.</p>
       <div class="row2"><button type="button" id="again">ಮತ್ತೆ ಆಡಿ · Play again</button></div>`;
