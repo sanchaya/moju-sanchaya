@@ -38,6 +38,7 @@
   }
 
   function done() {
+    Moju.played?.('sarapali');
     const best = Math.max(Moju.get('sarapali:best', 0), got); Moju.set('sarapali:best', best);
     box.innerHTML = `<p class="q">${got} / ${n}</p><p>You got ${got} of ${n} links. Your best round: ${best}. Five right in a row earns double points.</p>
       <div class="row2"><button type="button" id="again">ಮತ್ತೆ ಆಡಿ · Play again</button></div>`;

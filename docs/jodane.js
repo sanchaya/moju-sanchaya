@@ -40,6 +40,7 @@
   }
 
   function done() {
+    Moju.played?.('jodane');
     const best = Math.max(Moju.get('jodane:best', 0), got); Moju.set('jodane:best', best);
     box.innerHTML = `<p class="q">${got} / ${PER_ROUND}</p><p>You made ${got} of ${PER_ROUND} words. Your best round: ${best}.</p>
       <div class="row2"><button type="button" id="again">ಮತ್ತೆ ಆಡಿ · Play again</button></div>`;

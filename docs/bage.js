@@ -43,6 +43,7 @@
       <p class="msg" id="say"></p><div id="bage-check"></div>
       <div class="row2"><button type="button" id="again">ಮುಂದಿನ ಸುತ್ತು · Next round</button></div>`;
     widget = null; renderCheck();
+    Moju.played?.('bage');
     if (ok) Moju.add(PER_ROUND - 1);
     const r = { at: new Date().toISOString(), items: round.map(({ w, real, tag }) => ({ w, real, tag })) };
     const rounds = Moju.get('bage:rounds', []); rounds.push(r); Moju.set('bage:rounds', rounds.slice(-200));

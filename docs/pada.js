@@ -83,6 +83,7 @@
       fetch('/api/round', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game: 'pada', player, round: r, token }) })
         .then(x => { if (!x.ok) $('wc-status').textContent = "That round couldn't be sent, so it is kept in this browser only."; }).catch(() => {});
     }
+    Moju.played?.('pada');
     if (ok) Moju.add(round.length - checks.length);
     count();
     newRound();

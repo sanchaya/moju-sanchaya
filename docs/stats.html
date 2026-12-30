@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="img/sanchaya-mark.png">
+<title>ಅಂಕಿಅಂಶಗಳು Stats | ಮೋಜು ಸಂಚಯ Moju Sanchaya</title>
+<meta name="description" content="How many Kannada word games have been played on Moju Sanchaya.">
+<link rel="canonical" href="https://moju.sanchaya.net/stats.html">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="moju.css?v=20261230a">
+<script src="moju.js?v=20261230a"></script>
+<style>
+  .stats { width: 100%; border-collapse: collapse; }
+  .stats th, .stats td { padding: .45rem .3rem; border-bottom: 1px solid #e4e1ec; text-align: right; }
+  .stats th:first-child, .stats td:first-child { text-align: left; }
+  .stats thead th { font-weight: 600; font-size: .85rem; }
+  .stats tfoot td { font-weight: 600; border-bottom: 0; }
+  .stats span { display: block; font-size: .78rem; opacity: .7; font-weight: 400; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><a class="brand" href="./"><img src="img/sanchaya-mark.png" alt="">ಮೋಜು ಸಂಚಯ</a>
+    <div class="score"><div><b data-moju="points">0</b> ಅಂಕ<span class="en"> · points</span></div><div><b data-moju="streak">0</b> ದಿನಗಳ ಸರಣಿ<span class="en"> · days in a row</span></div></div></div>
+  <h1>ಅಂಕಿಅಂಶಗಳು <span>Stats</span></h1>
+</header>
+<main>
+  <section class="card" aria-live="polite">
+    <p class="msg" id="st-msg">Loading…</p>
+    <table class="stats" id="st" hidden>
+      <thead><tr><th>ಆಟ <span>Game</span></th><th>ಸುತ್ತುಗಳು <span>Rounds</span></th><th>ಇಂದು <span>Today</span></th><th>ಆಟಗಾರರು <span>Players</span></th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td>ಒಟ್ಟು <span>Total</span></td><td id="st-plays"></td><td id="st-today"></td><td id="st-players"></td></tr></tfoot>
+    </table>
+    <p class="fine" id="st-words"></p>
+    <p class="fine">A round is one finished set of words in a game. Players are counted by each browser's random id; we ask for no name or email. Counts start on 30 December 2026, and "today" follows UTC.</p>
+  </section>
+</main>
+<footer><p><a href="https://sanchaya.org">ಸಂಚಯ Sanchaya</a> · <a href="./">ಎಲ್ಲ ಆಟಗಳು · All games</a></p></footer>
+<script>
+(() => {
+  const NAMES = { pada: ['ಪದ ಪತ್ತೆ', 'Find the word'], bage: ['ಪದದ ಬಗೆ', 'Word kinds'], jodane: ['ಪದ ಜೋಡಣೆ', 'Word scramble'],
+                  ottu: ['ಒತ್ತಕ್ಷರ ಆಟ', 'Ottakshara puzzle'], sarapali: ['ಪದ ಸರಪಳಿ', 'Word chain'] };
+  const $ = id => document.getElementById(id), n = x => Number(x || 0).toLocaleString('en-IN');
+  fetch('/api/stats').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(s => {
+    const row = g => { const tr = document.createElement('tr'); const [kn, en] = NAMES[g.game];
+      tr.innerHTML = `<td>${kn} <span>${en}</span></td><td>${n(g.plays)}</td><td>${n(g.today)}</td><td>${n(g.players)}</td>`; return tr; };
+    document.querySelector('#st tbody').replaceChildren(...s.games.map(row));
+    $('st-plays').textContent = n(s.games.reduce((a, g) => a + g.plays, 0));
+    $('st-today').textContent = n(s.games.reduce((a, g) => a + g.today, 0));
+    $('st-players').textContent = n(s.players);
+    const w = s.wordlists;
+    $('st-words').textContent = `Rounds of ಪದ ಪತ್ತೆ and ಪದದ ಬಗೆ sent to the word lists since 29 December: ${n(w.rounds)}, from ${n(w.players)} players. ${n(w.counted)} got both check words right and count.`;
+    $('st-msg').hidden = true; $('st').hidden = false;
+  }).catch(() => { $('st-msg').textContent = 'The counts are kept on moju.sanchaya.net, and they could not be read just now.'; });
+})();
+</script>
+</body>
+</html>

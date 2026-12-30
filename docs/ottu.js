@@ -34,6 +34,7 @@
   }
 
   function done() {
+    Moju.played?.('ottu');
     const best = Math.max(Moju.get('ottu:best', 0), got); Moju.set('ottu:best', best);
     box.innerHTML = `<p class="q">${got} / ${PER_ROUND}</p><p>You got ${got} of ${PER_ROUND}. Your best round: ${best}. Five right in a row earns double points.</p>
       <div class="row2"><button type="button" id="again">ಮತ್ತೆ ಆಡಿ · Play again</button></div>`;

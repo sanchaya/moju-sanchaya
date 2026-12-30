@@ -2,11 +2,15 @@
 // so every push to main shows up here; the other fun names (aata, padaata, ...) redirect to moju.sanchaya.net.
 //   GET  /api/config        {turnstile: site key} so the pages know the service is here
 //   POST /api/round         {game, player, round: {at, items: [{w, real, tag, fix?}]}, token}: one round, after Turnstile
+//   POST /api/play          {game, player}: one finished round of any game, for the stats
+//   GET  /api/stats         plays, today's plays and players for each game, and the word-list rounds
 //   GET  /api/answers?after=ID   rounds as a wordcheck.py answers file; open, as rounds carry only a random browser id
 //        (set the EXPORT_TOKEN secret to require Authorization: Bearer EXPORT_TOKEN)
 const MAIN = 'moju.sanchaya.net';
 const LICENCE = 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): released to build an open Kannada corpus';
-export const GAMES = ['pada'];
+export const GAMES = ['pada'];  // games whose rounds feed the word lists (ಪದದ ಬಗೆ sends its rounds as pada)
+export const PLAYS = ['pada', 'bage', 'jodane', 'ottu', 'sarapali'];
+const PLAYER = /^[a-z0-9]{6,32}$/;
 const FIX = /^[\u0C80-\u0CFF\u200C\u200D]{1,40}( [\u0C80-\u0CFF\u200C\u200D]{1,40}){0,2}$/;  // the right word for a misread one
 const TAGS = ['', 'noun', 'name', 'pronoun', 'verb', 'adjective', 'adverb', 'other', 'unsure'];
 const REAL = ['yes', 'no', 'unsure'];
@@ -24,7 +28,7 @@ async function loadChecks(env) {  // the check words, kept here so a page can't 
 
 // a round as the page sends it, or null if anything in it is off
 export function clean(b) {
-  if (!b || !GAMES.includes(b.game) || typeof b.player !== 'string' || !/^[a-z0-9]{6,32}$/.test(b.player)) return null;
+  if (!b || !GAMES.includes(b.game) || !PLAYER.test(b.player ?? '')) return null;
   const items = b.round?.items;
   if (!Array.isArray(items) || !items.length || items.length > 10) return null;
   const out = [];
@@ -70,6 +74,23 @@ export default {
       await env.DB.prepare('INSERT INTO rounds (game, player, at, ok, items) VALUES (?, ?, ?, ?, ?)')
         .bind(b.game, b.player, new Date().toISOString(), ok ? 1 : 0, JSON.stringify(items)).run();
       return json({ ok });
+    }
+    if (url.pathname === '/api/play' && request.method === 'POST') {
+      // shortcut: no bot check, so the counts can be pushed up; capped per browser per day; add Turnstile if they get gamed
+      const b = await request.json().catch(() => null);
+      if (!PLAYS.includes(b?.game) || !PLAYER.test(b?.player ?? '')) return json({ error: 'bad play' }, 400);
+      await env.DB.prepare('INSERT INTO plays (day, game, player, n) VALUES (?, ?, ?, 1) ON CONFLICT (day, game, player) DO UPDATE SET n = MIN(n + 1, 200)')
+        .bind(new Date().toISOString().slice(0, 10), b.game, b.player).run();
+      return json({ ok: true });
+    }
+    if (url.pathname === '/api/stats') {
+      const today = new Date().toISOString().slice(0, 10);
+      const [p, t, r] = await env.DB.batch([
+        env.DB.prepare('SELECT game, SUM(n) AS plays, SUM(CASE WHEN day = ? THEN n ELSE 0 END) AS today, COUNT(DISTINCT player) AS players, MIN(day) AS since FROM plays GROUP BY game').bind(today),
+        env.DB.prepare('SELECT COUNT(DISTINCT player) AS players FROM plays'),
+        env.DB.prepare('SELECT COUNT(*) AS rounds, COALESCE(SUM(ok), 0) AS counted, COUNT(DISTINCT player) AS players FROM rounds')]);
+      return new Response(JSON.stringify({ today, games: PLAYS.map(g => ({ game: g, plays: 0, today: 0, players: 0, ...p.results.find(x => x.game === g) })),
+        players: t.results[0]?.players ?? 0, wordlists: r.results[0] }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=60' } });
     }
     if (url.pathname === '/api/answers') {
       if (env.EXPORT_TOKEN && request.headers.get('Authorization') !== 'Bearer ' + env.EXPORT_TOKEN) return json({ error: 'not allowed' }, 401);
