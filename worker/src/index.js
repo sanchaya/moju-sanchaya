@@ -1,4 +1,4 @@
-// Moju Sanchaya on moju.sanchaya.net. The game pages live in docs/moju on GitHub Pages and are passed through from there,
+// Moju Sanchaya on moju.sanchaya.net. The game pages live in docs/ on this repository's GitHub Pages and are passed through from there,
 // so every push to main shows up here; the other fun names (aata, padaata, ...) redirect to moju.sanchaya.net.
 //   GET  /api/config        {turnstile: site key} so the pages know the service is here
 //   POST /api/round         {game, player, round: {at, items: [{w, real, tag, fix?}]}, token}: one round, after Turnstile
